@@ -1,0 +1,33 @@
+body { padding: 8px 12px; color: var(--vscode-foreground); font: var(--vscode-font-size) var(--vscode-font-family); }
+[hidden] { display: none !important; }
+
+#info { display: flex; flex-wrap: wrap; gap: 4px 20px; margin: 0 0 8px; }
+#info div { display: flex; gap: 6px; }
+#info dt { color: var(--vscode-descriptionForeground); }
+#info dd { margin: 0; font-variant-numeric: tabular-nums; }
+
+#bar { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; margin-bottom: 8px; }
+#bar label { display: inline-flex; align-items: center; gap: 5px; white-space: nowrap; }
+#time { min-width: 13em; font-variant-numeric: tabular-nums; }
+#readout { margin-left: auto; color: var(--vscode-descriptionForeground); font-variant-numeric: tabular-nums; white-space: nowrap; }
+#volume { width: 80px; accent-color: var(--vscode-button-background); }
+#play { width: 36px; }
+
+button { padding: 4px 10px; border: 0; border-radius: 2px; color: var(--vscode-button-foreground); background: var(--vscode-button-background); font: inherit; cursor: pointer; }
+button:hover { background: var(--vscode-button-hoverBackground); }
+button:disabled { opacity: 0.4; cursor: default; }
+select, input[type='number'] { padding: 2px 4px; color: var(--vscode-input-foreground); background: var(--vscode-input-background); border: 1px solid var(--vscode-dropdown-border, transparent); font: inherit; }
+input[type='number'] { width: 4.2em; }
+:focus-visible { outline: 1px solid var(--vscode-focusBorder); }
+
+#notice { display: flex; align-items: center; gap: 12px; margin-bottom: 8px; padding: 6px 10px; border-left: 3px solid var(--vscode-notificationsInfoIcon-foreground, #3794ff); background: var(--vscode-textBlockQuote-background); }
+#notice.error { border-color: var(--vscode-errorForeground); }
+
+#plots { position: relative; user-select: none; }
+#plots canvas { display: block; width: 100%; cursor: crosshair; touch-action: none; }
+#plots canvas.wave { height: 90px; margin-bottom: 5px; }
+#plots canvas.spec { height: 260px; margin-bottom: 4px; }
+#cursor, #selection { position: absolute; top: 0; bottom: 0; left: 0; pointer-events: none; }
+/* Light core with a dark edge: visible on every colour of the spectrogram and in both themes. */
+#cursor { width: 1px; background: #fff; box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.6); }
+#selection { background: rgba(120, 170, 255, 0.3); border: solid rgba(120, 170, 255, 0.9); border-width: 0 1px; }

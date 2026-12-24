@@ -1,0 +1,65 @@
+{
+  "name": "audio-preview-lite",
+  "displayName": "Audio Preview Lite",
+  "description": "Play audio and see its waveform and dB / mel spectrogram. Tiny, no dependencies, works in code-server.",
+  "version": "0.2.0",
+  "publisher": "aask1357",
+  "license": "MIT",
+  "repository": { "type": "git", "url": "https://github.com/aask1357/audio-preview-lite.git" },
+  "engines": { "vscode": "^1.80.0" },
+  "categories": ["Visualization"],
+  "keywords": ["audio", "wav", "flac", "spectrogram", "mel", "waveform", "code-server"],
+  "main": "./extension.js",
+  "extensionKind": ["workspace"],
+  "capabilities": { "untrustedWorkspaces": { "supported": true } },
+  "contributes": {
+    "customEditors": [
+      {
+        "viewType": "audioPreviewLite.viewer",
+        "displayName": "Audio Preview Lite",
+        "priority": "default",
+        "selector": [
+          { "filenamePattern": "*.wav" },
+          { "filenamePattern": "*.flac" },
+          { "filenamePattern": "*.mp3" },
+          { "filenamePattern": "*.ogg" },
+          { "filenamePattern": "*.oga" },
+          { "filenamePattern": "*.opus" },
+          { "filenamePattern": "*.m4a" },
+          { "filenamePattern": "*.aac" },
+          { "filenamePattern": "*.sph" }
+        ]
+      }
+    ],
+    "configurationDefaults": {
+      "workbench.editorAssociations": {
+        "*.wav": "audioPreviewLite.viewer",
+        "*.flac": "audioPreviewLite.viewer",
+        "*.mp3": "audioPreviewLite.viewer",
+        "*.ogg": "audioPreviewLite.viewer",
+        "*.oga": "audioPreviewLite.viewer",
+        "*.opus": "audioPreviewLite.viewer",
+        "*.m4a": "audioPreviewLite.viewer",
+        "*.aac": "audioPreviewLite.viewer",
+        "*.sph": "audioPreviewLite.viewer"
+      }
+    },
+    "configuration": {
+      "title": "Audio Preview Lite",
+      "properties": {
+        "audioPreviewLite.previewSeconds": {
+          "type": "number",
+          "default": 20,
+          "minimum": 1,
+          "description": "Files longer than this open with only their first N seconds loaded. The rest is loaded on request."
+        },
+        "audioPreviewLite.ffmpegPath": {
+          "type": "string",
+          "default": "ffmpeg",
+          "scope": "machine",
+          "description": "ffmpeg program used for files the editor cannot decode itself (Opus and AAC in desktop VS Code). It runs on the machine that holds the files."
+        }
+      }
+    }
+  }
+}
