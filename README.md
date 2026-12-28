@@ -11,6 +11,7 @@ Mel scale, zoomed in:
 - Long files open with their first 20 s; *Load all* loads the rest.
 - Click to seek, drag to zoom, right-click to reset, Space to play or pause.
 - Formats: wav, flac, mp3, ogg, opus, m4a, aac, sph. Desktop VS Code needs `ffmpeg` for opus, m4a and aac.
+- To use another `ffmpeg`, set `audioPreviewLite.ffmpegPath` to its full path in Settings. In code-server or over SSH, set it in the *Remote* tab; the *User* tab doesn't show it.
 
 ## Install
 
